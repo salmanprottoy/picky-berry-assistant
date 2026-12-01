@@ -1,6 +1,14 @@
 import { Feather } from '@/components/atoms/app-icon';
 import type { ComponentRef, ReactNode, Ref } from 'react';
-import { Pressable, ScrollView, StyleSheet, View, type ViewProps } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+  type ViewProps,
+} from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { layout, spacing } from '@/constants/theme';
@@ -75,9 +83,9 @@ export function Screen({
             <Pressable
               accessibilityLabel={t('common.back')}
               accessibilityRole="button"
-              // The design's control is 32 px wide; 6 px of hit slop on each side is the 44 px
+              // The design's control is 32 px wide; 8 px of hit slop on each side is the 48 px
               // target a finger gets without moving the header's geometry.
-              hitSlop={{ left: 6, right: 6 }}
+              hitSlop={{ left: 8, right: 8 }}
               className="h-touch w-xl items-center justify-center"
               onPress={onBack}
             >
@@ -117,20 +125,37 @@ export function Screen({
       style={[styles.safeArea, { backgroundColor: colors.background }, style]}
     >
       {scroll ? (
-        <ScrollView
-          ref={scrollRef}
-          automaticallyAdjustKeyboardInsets
-          contentContainerStyle={styles.scrollContent}
-          keyboardDismissMode="on-drag"
-          keyboardShouldPersistTaps="handled"
-          testID="screen-scroll"
-        >
-          {content}
-        </ScrollView>
+        <KeyboardAvoider>
+          <ScrollView
+            ref={scrollRef}
+            automaticallyAdjustKeyboardInsets
+            contentContainerStyle={styles.scrollContent}
+            keyboardDismissMode="on-drag"
+            keyboardShouldPersistTaps="handled"
+            testID="screen-scroll"
+          >
+            {content}
+          </ScrollView>
+        </KeyboardAvoider>
       ) : (
         <View style={[styles.scrollContent, styles.fill]}>{content}</View>
       )}
     </SafeAreaView>
+  );
+}
+
+/**
+ * Android draws edge to edge, so the system no longer shrinks the window for the keyboard and a
+ * focused field can end up behind it. Pad the scroll view by the keyboard's height there. iOS
+ * already does this through the scroll view's `automaticallyAdjustKeyboardInsets`, and a second
+ * adjustment would double it.
+ */
+function KeyboardAvoider({ children }: { children: ReactNode }) {
+  if (Platform.OS !== 'android') return <>{children}</>;
+  return (
+    <KeyboardAvoidingView behavior="padding" style={styles.fill} testID="screen-keyboard-avoider">
+      {children}
+    </KeyboardAvoidingView>
   );
 }
 

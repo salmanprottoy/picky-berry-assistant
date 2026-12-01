@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Dimensions } from 'react-native';
 
 import { layout, radii, themes, typography } from '@/constants/theme';
 
@@ -13,7 +14,7 @@ describe('OnboardingWelcomeScreen', () => {
   it('renders the frame’s content', async () => {
     await render(<OnboardingWelcomeScreen />);
 
-    expect(screen.getByText('ONBOARDING · 01 / 05')).toBeOnTheScreen();
+    expect(screen.getByText('ONBOARDING · 01 / 03')).toBeOnTheScreen();
     expect(screen.getByText('Welcome to the outdoors')).toBeOnTheScreen();
     expect(screen.getByText('picky')).toBeOnTheScreen();
     expect(screen.getByText('Find. Pick. Share. Sustain.')).toBeOnTheScreen();
@@ -36,6 +37,15 @@ describe('OnboardingWelcomeScreen', () => {
     expect(screen.getByTestId('welcome-hero')).toBeOnTheScreen();
   });
 
+  it('keeps the photograph to under a third of a short screen so the action stays near', async () => {
+    // A Nexus 5 class phone (360 x 640): the 342 x 294 frame alone is 46 % of the height and the
+    // “Get started” action was well below the fold (AI tester run, 2026-11-30).
+    Dimensions.set({ window: { width: 360, height: 640, scale: 2, fontScale: 1 } });
+    await render(<OnboardingWelcomeScreen />);
+
+    expect(screen.getByTestId('welcome-hero-frame')).toHaveStyle({ maxHeight: 640 * 0.3 });
+  });
+
   it('uses the frame’s measured type metrics', async () => {
     await render(<OnboardingWelcomeScreen />);
 
@@ -48,7 +58,7 @@ describe('OnboardingWelcomeScreen', () => {
       lineHeight: typography.brand.lineHeight,
       fontWeight: typography.brand.fontWeight,
     });
-    expect(screen.getByText('ONBOARDING · 01 / 05')).toHaveStyle({
+    expect(screen.getByText('ONBOARDING · 01 / 03')).toHaveStyle({
       fontSize: typography.chip.fontSize,
       lineHeight: typography.chip.lineHeight,
     });
