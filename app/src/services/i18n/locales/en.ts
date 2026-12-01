@@ -132,6 +132,11 @@ export const en = {
   'onboarding.createAccount.field.email': 'Email address',
   'onboarding.createAccount.field.name': 'Your name',
   'onboarding.createAccount.field.password': 'Password',
+  'onboarding.createAccount.missing': 'Still needed: {items}',
+  'onboarding.createAccount.missing.name': 'your name',
+  'onboarding.createAccount.missing.email': 'your email',
+  'onboarding.createAccount.missing.password': 'a valid password',
+  'onboarding.createAccount.missing.consent': 'your agreement',
   'onboarding.createAccount.failed': 'Your account wasn’t created. Try again.',
   'onboarding.createAccount.refused':
     'This email can’t be used for a new account. If it already has one, sign in instead.',
@@ -216,8 +221,8 @@ export const en = {
     'Street map needs a development build; zones are drawn without it.',
   // What the five colours mean. The ranges themselves are numbers rather than copy, so they
   // are written by the legend; these two lines are the words a reader needs.
-  'discover.score.label': 'Yield score',
-  'discover.score.lowConfidence': 'Faded zones have low confidence',
+  'discover.score.label': 'Expected harvest',
+  'discover.score.lowConfidence': 'Faded zones: this score is less certain',
   // The zone's own name is visible text; its state is not, and colour alone cannot carry it
   // to a screen reader, so the label's accessible name spells the state out.
   'discover.legend.unpicked': 'Unpicked',
@@ -232,8 +237,8 @@ export const en = {
   // the one reading that still draws the demo composition.
   // The caption under the source card's name: the same disclosure the map carries, so a
   // picker reading the card knows the numbers are the data team's stub and not reports.
-  'discover.card.source': 'Pilot area · test data',
-  'discover.card.source.live': 'Pilot area',
+  'discover.card.source': 'Jyväskylä area · test data',
+  'discover.card.source.live': 'Jyväskylä area',
   // The five states a source zone's ripeness can be in — the card's third line and the list
   // rows' chip. The details screen keeps its own two ("Ripe now"), which describe a zone it
   // has a full reading for.
@@ -489,7 +494,7 @@ export const en = {
   'discover.alert.preferences.speciesValue': '{species} + {count}',
   'discover.alert.preferences.quietUnset': 'Not offered yet',
   'discover.alert.preferences.speciesNone': 'None chosen',
-  'discover.alert.preferences.live': 'Saved to your account. The service sends no alerts yet.',
+  'discover.alert.preferences.live': 'Saved to your account. Phone alerts are not sent yet.',
   'discover.alert.preferences.readFailed': 'Your alert settings could not be read.',
   'discover.alert.push.denied': 'Notifications for Picky are off in this phone’s settings.',
   'discover.alert.push.openSettings': 'Open phone settings',

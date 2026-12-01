@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 import { Dimensions } from 'react-native';
 
 import { layout, radii, spacing, themes } from '@/constants/theme';
@@ -56,7 +56,7 @@ function zone(
 const ZONES: readonly Zone[] = [
   zone('a', 'Laajavuori 1', { bilberry: BILBERRY, lingonberry: LINGONBERRY }),
   zone('b', 'Laajavuori 12', {
-    bilberry: { score: 81, confidence: 'high', ripeness: 'ripe' },
+    bilberry: { score: 40, confidence: 'high', ripeness: 'ripe' },
     lingonberry: { score: 22, confidence: 'low', ripeness: 'unripe' },
   }),
   zone('c', 'Kilimajärvi 1', {
@@ -151,6 +151,22 @@ describe('DiscoverScreen', () => {
     expect(screen.queryByTestId('zone-score-legend')).not.toBeOnTheScreen();
   });
 
+  it('opens on the best zone rather than whichever the service listed first', async () => {
+    // AI tester run, 2026-11-30: the card that greets the picker showed 0 yield, low confidence
+    // and out of season, because the first zone in the list was an empty one.
+    const empty = zone('z', 'Empty 1', {
+      bilberry: { score: 0, confidence: 'low', ripeness: 'unripe' },
+    });
+    await render(<DiscoverScreen zoneSource={sourceOf([empty, ...ZONES])} />, {
+      wrapper: QueryProvider,
+    });
+    await screen.findByText('4 zones');
+
+    expect(
+      within(screen.getByTestId('zone-card')).getByText('Laajavuori 1 · Lingonberry'),
+    ).toBeOnTheScreen();
+  });
+
   it('makes the map the screen and floats its controls over it', async () => {
     await renderScreen();
     await screen.findByText('3 zones');
@@ -196,7 +212,7 @@ describe('DiscoverScreen', () => {
     });
     await screen.findByText('3 zones · test data');
 
-    expect(screen.getByText('Pilot area · test data')).toBeOnTheScreen();
+    expect(screen.getByText('Jyväskylä area · test data')).toBeOnTheScreen();
   });
 
   it('carries no demo disclosure over the zone service’s live answer', async () => {
@@ -227,8 +243,8 @@ describe('DiscoverScreen', () => {
     await renderScreen();
     await screen.findByText('3 zones');
 
-    expect(screen.getByText('Yield score')).toBeOnTheScreen();
-    expect(screen.getByText('Faded zones have low confidence')).toBeOnTheScreen();
+    expect(screen.getByText('Expected harvest')).toBeOnTheScreen();
+    expect(screen.getByText('Faded zones: this score is less certain')).toBeOnTheScreen();
 
     // The ranges are numbers rather than copy, so they are written by the legend from the
     // bands themselves — one swatch and one range per band, in order.
@@ -263,7 +279,7 @@ describe('DiscoverScreen', () => {
     // Every berry starts on, and the zone's best score among them is lingonberry's 70 — so the
     // card names lingonberry, not the source's own default berry.
     expect(screen.getByText('Laajavuori 1 · Lingonberry')).toBeOnTheScreen();
-    expect(screen.getByText('Pilot area')).toBeOnTheScreen();
+    expect(screen.getByText('Jyväskylä area')).toBeOnTheScreen();
     expect(screen.getByText('70 / 100 yield')).toBeOnTheScreen();
     expect(screen.getByText('High confidence')).toBeOnTheScreen();
     expect(screen.getByText('Ripe now')).toBeOnTheScreen();
@@ -491,7 +507,7 @@ describe('DiscoverScreen', () => {
     });
 
     expect(screen.getByText('Laajavuori 12 · Bilberry')).toBeOnTheScreen();
-    expect(screen.getByText('81 / 100 yield')).toBeOnTheScreen();
+    expect(screen.getByText('40 / 100 yield')).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Open zone Laajavuori 12 details' }));
     expect(onOpenZone).toHaveBeenCalledWith(expect.objectContaining({ id: 'b' }), 'bilberry');
