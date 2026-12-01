@@ -175,6 +175,8 @@ export const en = {
   'onboarding.location.eyebrow': 'ONBOARDING · 03 / 03',
   'onboarding.location.heading': 'Let the forest find you.',
   'onboarding.location.reassurance': 'Your exact GPS tracks are never shown to other people.',
+  'onboarding.location.reason':
+    'Agree above to continue, or choose “Not now” to browse the map without tracking.',
   'onboarding.location.skip': 'Not now · browse without tracking',
   'onboarding.location.supporting':
     'Location helps show nearby zones and recognise when you arrive and leave.',
@@ -372,6 +374,9 @@ export const en = {
   'discover.visit.empty.title': 'No visit is running',
   'discover.visit.empty.callout': 'Visit tracking',
   'discover.visit.empty.body': 'A visit starts when you stay in a berry zone with the app open.',
+  'discover.visit.empty.off':
+    'Visit tracking is off on this phone, so visits cannot start on their own.',
+  'discover.visit.empty.openPrivacy': 'Open Privacy settings',
   'discover.visit.empty.hint': 'Open the map to find a zone.',
   'discover.visit.eyebrow': 'CORE PICKER · VISIT IN PROGRESS',
   'discover.visit.title': 'Picking in Zone {zone}',

@@ -161,6 +161,8 @@ export const fi: Record<TranslationKey, string> = {
   'onboarding.location.eyebrow': 'KÄYTTÖÖNOTTO · 03 / 03',
   'onboarding.location.heading': 'Anna metsän löytää sinut.',
   'onboarding.location.reassurance': 'Tarkkoja GPS-reittejäsi ei koskaan näytetä muille.',
+  'onboarding.location.reason':
+    'Hyväksy yllä jatkaaksesi tai valitse ”Ei nyt” selataksesi karttaa ilman seurantaa.',
   'onboarding.location.skip': 'Ei nyt · selaa ilman seurantaa',
   'onboarding.location.supporting':
     'Sijainti auttaa näyttämään lähellä olevat alueet ja tunnistamaan saapumisesi ja lähtösi.',
@@ -313,6 +315,9 @@ export const fi: Record<TranslationKey, string> = {
   'discover.visit.empty.title': 'Käyntiä ei ole käynnissä',
   'discover.visit.empty.callout': 'Käynnin seuranta',
   'discover.visit.empty.body': 'Käynti alkaa, kun viivyt marja-alueella sovelluksen ollessa auki.',
+  'discover.visit.empty.off':
+    'Käyntien seuranta on pois päältä tässä puhelimessa, joten käynnit eivät voi alkaa itsestään.',
+  'discover.visit.empty.openPrivacy': 'Avaa tietosuoja-asetukset',
   'discover.visit.empty.hint': 'Avaa kartta löytääksesi alueen.',
   'discover.visit.eyebrow': 'POIMINTA · KÄYNTI KÄYNNISSÄ',
   'discover.visit.title': 'Poiminta alueella {zone}',

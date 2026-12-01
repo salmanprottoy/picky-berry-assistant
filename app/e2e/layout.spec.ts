@@ -266,6 +266,12 @@ const SCREENS: readonly Screen[] = [
       { what: 'the consent row', key: 'onboarding.location.consent', maxLines: 2 },
       { what: 'the reassurance line', key: 'onboarding.location.reassurance', maxLines: 2 },
       { what: 'the primary action label', key: 'onboarding.location.action' },
+      // Nothing is agreed on a fresh load, so the line that says why the action is dimmed is drawn.
+      {
+        what: 'the line that says why the action is dimmed',
+        key: 'onboarding.location.reason',
+        maxLines: 3,
+      },
       { what: 'the skip action', key: 'onboarding.location.skip' },
       // The frame's zone map is an illustration (its labels are baked into the exported
       // asset), so there is no copy on it for this harness to measure. The two benefit
@@ -392,8 +398,11 @@ const SCREENS: readonly Screen[] = [
       { what: 'the eyebrow', key: 'discover.visit.empty.eyebrow' },
       { what: 'the screen title', key: 'discover.visit.empty.title' },
       { what: 'the callout title', key: 'discover.visit.empty.callout' },
-      { what: 'the callout body', key: 'discover.visit.empty.body', maxLines: 2 },
-      { what: 'the hint', key: 'discover.visit.empty.hint' },
+      // The harness stores no consent, so this is the state a phone that has not agreed to visit
+      // tracking shows: the reason, and the way to the setting. The plain state (tracking on) is
+      // covered by its component test.
+      { what: 'the callout body', key: 'discover.visit.empty.off', maxLines: 3 },
+      { what: 'the way to the setting', key: 'discover.visit.empty.openPrivacy', maxLines: 2 },
     ],
   },
   {
